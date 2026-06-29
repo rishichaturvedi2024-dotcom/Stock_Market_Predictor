@@ -1,0 +1,102 @@
+@import "tailwindcss";
+
+@theme {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-border: var(--border);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-positive: var(--positive);
+  --color-negative: var(--negative);
+  --color-warning: var(--warning);
+  --color-lstm: var(--lstm-color);
+  --color-gru: var(--gru-color);
+  --color-transformer: var(--transformer-color);
+  
+  /* Additional theme colors */
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-positive-subtle: var(--positive-subtle);
+  --color-warning-subtle: var(--warning-subtle);
+  --color-negative-subtle: var(--negative-subtle);
+  --color-signal-buy: var(--signal-buy);
+  --color-signal-hold: var(--signal-hold);
+  --color-signal-sell: var(--signal-sell);
+  --color-lstm-subtle: var(--lstm-subtle);
+  --color-gru-subtle: var(--gru-subtle);
+  --color-transformer-subtle: var(--transformer-subtle);
+}
+
+:root {
+  --background: #0f172a; /* deep navy/charcoal */
+  --foreground: #f8fafc;
+  --card: #1e293b;
+  --card-foreground: #f8fafc;
+  --border: #334155;
+  
+  --primary: #3b82f6;
+  --primary-foreground: #ffffff;
+  
+  --positive: #22c55e;
+  --negative: #ef4444;
+  --warning: #f59e0b;
+  
+  --lstm-color: #3b82f6;
+  --gru-color: #a855f7;
+  --transformer-color: #06b6d4;
+  
+  --muted: #1e293b;
+  --muted-foreground: #94a3b8;
+  --secondary: #1e293b;
+  --secondary-foreground: #f8fafc;
+  
+  --positive-subtle: rgba(34, 197, 94, 0.1);
+  --warning-subtle: rgba(245, 158, 11, 0.1);
+  --negative-subtle: rgba(239, 68, 68, 0.1);
+  
+  --signal-buy: #22c55e;
+  --signal-hold: #f59e0b;
+  --signal-sell: #ef4444;
+  
+  --lstm-subtle: rgba(59, 130, 246, 0.1);
+  --gru-subtle: rgba(168, 85, 247, 0.1);
+  --transformer-subtle: rgba(6, 182, 212, 0.1);
+}
+
+@layer utilities {
+  .live-dot {
+    @apply h-2.5 w-2.5 rounded-full bg-positive animate-pulse;
+  }
+  .ticker-tag {
+    @apply font-mono font-semibold text-xs tracking-wider bg-slate-800 text-slate-300 px-2 py-1 rounded;
+  }
+  .card-glow {
+    @apply relative after:absolute after:-inset-0.5 after:-z-10 after:rounded-xl after:bg-primary/20 after:blur-md after:opacity-0 hover:after:opacity-100 after:transition-opacity;
+  }
+  .card-glow-warning {
+    @apply relative after:absolute after:-inset-0.5 after:-z-10 after:rounded-xl after:bg-warning/20 after:blur-md after:opacity-0 hover:after:opacity-100 after:transition-opacity;
+  }
+  .text-2xs {
+    font-size: 0.65rem;
+    line-height: 1rem;
+  }
+  .scrollbar-thin::-webkit-scrollbar {
+    width: 6px;
+    height: 6px;
+  }
+  .scrollbar-thin::-webkit-scrollbar-track {
+    background: transparent;
+  }
+  .scrollbar-thin::-webkit-scrollbar-thumb {
+    @apply bg-slate-700 rounded-full;
+  }
+}
+
+body {
+  background-color: var(--background);
+  color: var(--foreground);
+}
