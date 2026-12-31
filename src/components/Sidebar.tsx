@@ -65,7 +65,7 @@ export function Sidebar() {
         collapsed ? "px-0" : "px-4"
       )}>
         <span className="live-dot shrink-0" />
-        {!collapsed && <span>LIVE MARKET · NYSE OPEN</span>}
+        {!collapsed && <span>SIMULATED DATA</span>}
       </div>
 
       {/* Nav Links */}
@@ -106,11 +106,11 @@ export function Sidebar() {
               <div className="space-y-2">
                 <div className="flex justify-between items-center text-xs">
                   <span className="text-slate-400">LSTM</span>
-                  <span className="text-positive text-[10px] bg-positive/10 px-1.5 py-0.5 rounded">LIVE</span>
+                  <span className="text-positive text-[10px] bg-positive/10 px-1.5 py-0.5 rounded">DEMO</span>
                 </div>
                 <div className="flex justify-between items-center text-xs">
                   <span className="text-slate-400">GRU</span>
-                  <span className="text-positive text-[10px] bg-positive/10 px-1.5 py-0.5 rounded">LIVE</span>
+                  <span className="text-positive text-[10px] bg-positive/10 px-1.5 py-0.5 rounded">DEMO</span>
                 </div>
                 <div className="flex justify-between items-center text-xs">
                   <span className="text-slate-400">Trans.</span>

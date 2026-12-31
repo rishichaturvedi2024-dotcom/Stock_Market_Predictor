@@ -16,8 +16,8 @@ const ibmPlexMono = IBM_Plex_Mono({
 });
 
 export const metadata: Metadata = {
-  title: "StockMind | AI Trading Platform",
-  description: "AI-powered stock prediction platform",
+  title: "StockMind | Interface demo",
+  description: "Interface demo of a stock dashboard with simulated data",
 };
 
 export default function RootLayout({

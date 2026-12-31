@@ -3,8 +3,8 @@ import { ModelBadge } from '@/components/ui/ModelBadge';
 
 export function ModelCardGrid() {
   const models = [
-    { name: 'LSTM', mape: 1.42, accuracy: 81.2, status: 'LIVE', desc: 'Long Short-Term Memory Network' },
-    { name: 'GRU', mape: 1.65, accuracy: 78.5, status: 'LIVE', desc: 'Gated Recurrent Unit' },
+    { name: 'LSTM', mape: 1.42, accuracy: 81.2, status: 'SAMPLE', desc: 'Long Short-Term Memory Network' },
+    { name: 'GRU', mape: 1.65, accuracy: 78.5, status: 'SAMPLE', desc: 'Gated Recurrent Unit' },
     { name: 'Transformer', mape: 3.12, accuracy: 62.4, status: 'RETRAIN', desc: 'Self-Attention Network' },
   ] as const;
 
@@ -17,9 +17,9 @@ export function ModelCardGrid() {
               <ModelBadge model={m.name} className="text-sm px-3 py-1" />
               <p className="text-xs text-slate-500 mt-2">{m.desc}</p>
             </div>
-            {m.status === 'LIVE' ? (
+            {m.status === 'SAMPLE' ? (
               <span className="flex items-center gap-1.5 text-xs font-bold text-positive bg-positive/10 px-2 py-1 rounded">
-                <CheckCircle2 size={14} /> LIVE
+                <CheckCircle2 size={14} /> SAMPLE
               </span>
             ) : (
               <span className="flex items-center gap-1.5 text-xs font-bold text-warning bg-warning/10 px-2 py-1 rounded animate-pulse">

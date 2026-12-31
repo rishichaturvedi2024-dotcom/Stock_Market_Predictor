@@ -14,11 +14,11 @@ export default function SignalFeed({ signals }: SignalFeedProps) {
       <div className="flex items-center justify-between px-4 py-3 border-b border-border">
         <div className="flex items-center gap-2">
           <Zap size={14} className="text-warning" />
-          <h2 className="text-sm font-semibold text-foreground">Live Signal Feed</h2>
+          <h2 className="text-sm font-semibold text-foreground">Simulated signal feed</h2>
         </div>
         <div className="flex items-center gap-1.5">
           <div className="live-dot" />
-          <span className="text-2xs font-mono text-positive">LIVE</span>
+          <span className="text-2xs font-mono text-positive">DEMO</span>
         </div>
       </div>
       <div className="flex-1 overflow-y-auto max-h-80 scrollbar-thin">

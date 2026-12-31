@@ -13,7 +13,7 @@ export default function DashboardHeader() {
           <h1 className="text-lg font-semibold text-foreground">Market Dashboard</h1>
           <div className="flex items-center gap-1.5 px-2 py-0.5 bg-positive-subtle border border-positive/20 rounded-full">
             <div className="live-dot" />
-            <span className="text-2xs font-mono font-semibold text-positive">LIVE</span>
+            <span className="text-2xs font-mono font-semibold text-positive">SIMULATED</span>
           </div>
           <span className="hidden sm:block text-xs text-muted-foreground font-mono">
             {new Date().toLocaleString('en-IN', { timeZone: 'Asia/Kolkata', month: 'short', day: 'numeric', year: 'numeric', hour: '2-digit', minute: '2-digit', hour12: false })} IST

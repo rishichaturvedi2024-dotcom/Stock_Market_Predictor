@@ -1,36 +1,27 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# StockMind: a stock dashboard interface
 
-## Getting Started
+A front-end demo of a trading dashboard: market overview, stock analysis and model comparison pages.
 
-First, run the development server:
+**All data is simulated.** Prices, signals, predictions and accuracy figures are randomly generated in the browser. There is no trained model, no market data feed and no backend, so nothing here should inform a trade.
+
+## What it demonstrates
+
+- A multi-page dashboard layout with Next.js, TypeScript and Tailwind CSS
+- Interactive price, MACD, RSI and sector charts with Recharts
+- Components that update on a timer, as they would with a live feed
+
+## Run it
 
 ```bash
+npm install
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Then open http://localhost:3000.
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+## To make it real
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
-
-## Learn More
-
-To learn more about Next.js, take a look at the following resources:
-
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
-
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
-
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+1. Load daily prices from a real source and store them.
+2. Predict the next day's return, and compare against "no change" and a moving average.
+3. Test on later dates than the model was trained on, and include trading costs.
+4. Replace the simulated values page by page, and remove the notice only when none are left.
