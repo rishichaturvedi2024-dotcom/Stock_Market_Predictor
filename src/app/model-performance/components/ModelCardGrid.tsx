@@ -11,18 +11,18 @@ export function ModelCardGrid() {
   return (
     <div className="grid grid-cols-1 md:grid-cols-3 gap-6 px-6 pt-6">
       {models.map(m => (
-        <div key={m.name} className={`bg-slate-900 border rounded-xl p-6 ${m.status === 'RETRAIN' ? 'border-warning/50 card-glow' : 'border-slate-800'}`}>
+        <div key={m.name} className={`bg-slate-900 border rounded-xl p-6 ${m.status === 'RETRAIN' ? 'border-warning/50' : 'border-slate-800'}`}>
           <div className="flex justify-between items-start mb-4">
             <div>
               <ModelBadge model={m.name} className="text-sm px-3 py-1" />
-              <p className="text-xs text-slate-500 mt-2">{m.desc}</p>
+              <p className="text-xs text-slate-400 mt-2">{m.desc}</p>
             </div>
             {m.status === 'SAMPLE' ? (
               <span className="flex items-center gap-1.5 text-xs font-bold text-positive bg-positive/10 px-2 py-1 rounded">
                 <CheckCircle2 size={14} /> SAMPLE
               </span>
             ) : (
-              <span className="flex items-center gap-1.5 text-xs font-bold text-warning bg-warning/10 px-2 py-1 rounded animate-pulse">
+              <span className="flex items-center gap-1.5 text-xs font-bold text-warning bg-warning/10 px-2 py-1 rounded">
                 <AlertTriangle size={14} /> RETRAIN
               </span>
             )}

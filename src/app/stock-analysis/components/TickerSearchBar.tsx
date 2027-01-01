@@ -23,14 +23,16 @@ export function TickerSearchBar() {
 
   return (
     <div className="relative">
-      <div 
+      <button
+        type="button"
+        aria-expanded={isOpen}
         className="flex items-center gap-2 bg-slate-900 border border-slate-700 rounded-lg px-4 py-2 cursor-pointer hover:border-slate-500 transition-colors"
         onClick={() => setIsOpen(!isOpen)}
       >
         <Search size={18} className="text-slate-400" />
-        <span className="font-mono font-bold text-slate-100 min-w-[60px]">{currentTicker}</span>
+        <span className="font-mono font-bold text-slate-100 min-w-[60px] text-left">{currentTicker}</span>
         <ChevronDown size={16} className="text-slate-400 ml-2" />
-      </div>
+      </button>
 
       {isOpen && (
         <div className="absolute top-full left-0 mt-2 w-64 bg-slate-900 border border-slate-700 rounded-lg shadow-xl z-50 overflow-hidden">
@@ -38,6 +40,7 @@ export function TickerSearchBar() {
             <input
               type="text"
               placeholder="Search ticker..."
+              aria-label="Search ticker"
               className="w-full bg-slate-950/50 border border-slate-800 rounded px-3 py-1.5 text-sm font-mono text-slate-200 focus:outline-none focus:border-primary/50"
               value={searchTerm}
               onChange={(e) => setSearchTerm(e.target.value)}
@@ -46,17 +49,18 @@ export function TickerSearchBar() {
           </div>
           <div className="max-h-60 overflow-y-auto scrollbar-thin">
             {filtered.map(t => (
-              <div 
+              <button
+                type="button"
                 key={t}
-                className="px-4 py-2 hover:bg-slate-800 cursor-pointer font-mono text-sm text-slate-300 flex items-center justify-between"
+                className="w-full px-4 py-2 hover:bg-slate-800 cursor-pointer font-mono text-sm text-slate-300 flex items-center justify-between"
                 onClick={() => handleSelect(t)}
               >
                 {t}
                 {t === currentTicker && <span className="w-2 h-2 rounded-full bg-primary" />}
-              </div>
+              </button>
             ))}
             {filtered.length === 0 && (
-              <div className="px-4 py-3 text-sm text-slate-500 text-center">No tickers found</div>
+              <div className="px-4 py-3 text-sm text-slate-400 text-center">No tickers found</div>
             )}
           </div>
         </div>

@@ -15,7 +15,7 @@ interface SectorPerformanceProps {
 
 export default function SectorPerformance({ sectorData }: SectorPerformanceProps) {
   return (
-    <div className="bg-card border border-border rounded-xl card-glow">
+    <div className="bg-card border border-border rounded-xl">
       <div className="px-4 py-3 border-b border-border">
         <h2 className="text-sm font-semibold text-foreground">Sector Performance</h2>
         <p className="text-2xs text-muted-foreground mt-0.5">Today vs. prior close</p>

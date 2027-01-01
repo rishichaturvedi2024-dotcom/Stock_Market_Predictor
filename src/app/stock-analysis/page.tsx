@@ -30,8 +30,8 @@ function StockAnalysisInner() {
   return (
     <div className="min-h-full pb-8">
       {/* Header */}
-      <div className="sticky top-0 z-20 bg-slate-950/80 backdrop-blur-md border-b border-slate-800 px-6 py-4 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
-        <div className="flex items-center gap-4">
+      <div className="sticky top-0 z-20 bg-slate-950 border-b border-slate-800 px-6 py-4 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+        <div className="flex flex-wrap items-center gap-4">
           <TickerSearchBar />
           <div>
             <h1 className="text-xl font-bold text-slate-100 flex items-center gap-3">

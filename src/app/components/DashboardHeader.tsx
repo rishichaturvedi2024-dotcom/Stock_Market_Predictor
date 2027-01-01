@@ -8,7 +8,7 @@ export default function DashboardHeader() {
 
   return (
     <div className="sticky top-0 z-20 bg-background/95 backdrop-blur border-b border-border px-6 lg:px-8 xl:px-10 2xl:px-12">
-      <div className="max-w-screen-2xl mx-auto h-14 flex items-center justify-between gap-4">
+      <div className="max-w-screen-2xl mx-auto min-h-14 py-2 flex flex-wrap items-center justify-between gap-x-4 gap-y-2">
         <div className="flex items-center gap-3">
           <h1 className="text-lg font-semibold text-foreground">Market Dashboard</h1>
           <div className="flex items-center gap-1.5 px-2 py-0.5 bg-positive-subtle border border-positive/20 rounded-full">

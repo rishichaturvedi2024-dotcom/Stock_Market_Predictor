@@ -18,7 +18,7 @@ export default function IndexChartSection({ indexData, metrics }: IndexChartSect
   const [showPrediction, setShowPrediction] = useState(true);
 
   return (
-    <div className="bg-card border border-border rounded-xl p-5 card-glow">
+    <div className="bg-card border border-border rounded-xl p-5">
       <div className="flex items-start justify-between mb-4 flex-wrap gap-3">
         <div>
           <h2 className="text-sm font-semibold text-foreground">S&P 500 Intraday · AI Prediction Overlay</h2>
@@ -49,7 +49,7 @@ export default function IndexChartSection({ indexData, metrics }: IndexChartSect
             <p className="text-2xs text-muted-foreground mb-0.5">{m?.label}</p>
             <p className="font-mono text-sm font-semibold text-foreground">{m?.value}</p>
             <p className={`text-xs font-mono ${m?.positive ? 'text-positive' : 'text-negative'}`}>
-              {m?.change} <span className="opacity-70">{m?.pct}</span>
+              {m?.change} <span>{m?.pct}</span>
             </p>
           </div>
         ))}

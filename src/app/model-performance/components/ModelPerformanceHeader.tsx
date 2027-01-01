@@ -11,7 +11,7 @@ export function ModelPerformanceHeader() {
 
       <div className="flex items-center gap-3">
         <div className="flex items-center gap-2 bg-slate-900 border border-slate-800 rounded-lg px-3 py-2 text-sm text-slate-300">
-          <Calendar size={16} className="text-slate-500" />
+          <Calendar size={16} className="text-slate-400" />
           <span>Last 30 Days</span>
         </div>
         

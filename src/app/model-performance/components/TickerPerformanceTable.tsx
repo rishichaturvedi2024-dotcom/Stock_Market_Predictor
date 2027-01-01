@@ -29,11 +29,11 @@ export function TickerPerformanceTable() {
             </tr>
             <tr className="border-t border-slate-800">
               <th className="px-6 py-2 font-medium text-right border-l border-slate-800">MAPE</th>
-              <th className="px-6 py-2 font-medium text-right text-slate-500">Dir. Acc</th>
+              <th className="px-6 py-2 font-medium text-right text-slate-400">Dir. Acc</th>
               <th className="px-6 py-2 font-medium text-right border-l border-slate-800">MAPE</th>
-              <th className="px-6 py-2 font-medium text-right text-slate-500">Dir. Acc</th>
+              <th className="px-6 py-2 font-medium text-right text-slate-400">Dir. Acc</th>
               <th className="px-6 py-2 font-medium text-right border-l border-slate-800">MAPE</th>
-              <th className="px-6 py-2 font-medium text-right text-slate-500">Dir. Acc</th>
+              <th className="px-6 py-2 font-medium text-right text-slate-400">Dir. Acc</th>
             </tr>
           </thead>
           <tbody className="divide-y divide-slate-800/50">

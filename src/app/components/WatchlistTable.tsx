@@ -84,7 +84,7 @@ export default function WatchlistTable({ watchlistData }: WatchlistTableProps) {
   };
 
   return (
-    <div className="bg-card border border-border rounded-xl card-glow">
+    <div className="bg-card border border-border rounded-xl">
       {/* Header */}
       <div className="flex items-center justify-between gap-3 px-5 py-4 border-b border-border flex-wrap">
         <div className="flex items-center gap-3">
@@ -237,7 +237,7 @@ export default function WatchlistTable({ watchlistData }: WatchlistTableProps) {
                 <td className="px-4 py-3">
                   <Link
                     href={`/stock-analysis?ticker=${row.ticker}`}
-                    className="opacity-0 group-hover:opacity-100 flex items-center gap-1 px-2 py-1 text-2xs font-medium text-primary bg-primary/10 border border-primary/20 rounded hover:bg-primary/20 transition-all duration-150"
+                    className="flex items-center gap-1 px-2 py-1 text-2xs font-medium text-slate-100 bg-primary/10 border border-primary/40 rounded hover:bg-primary/20 transition-colors duration-150"
                   >
                     Analyze
                     <ExternalLink size={10} />

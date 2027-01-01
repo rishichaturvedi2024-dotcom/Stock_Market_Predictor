@@ -22,7 +22,7 @@ export function PriceChartPanel() {
 
   return (
     <div className="bg-slate-900 border border-slate-800 rounded-xl p-6">
-      <div className="flex justify-between items-center mb-4">
+      <div className="flex flex-wrap justify-between items-center gap-3 mb-4">
         <h3 className="font-bold text-slate-100">Price & Technical Indicators</h3>
         <div className="flex gap-2">
           {['1M', '3M', '6M', '1Y'].map(tf => (

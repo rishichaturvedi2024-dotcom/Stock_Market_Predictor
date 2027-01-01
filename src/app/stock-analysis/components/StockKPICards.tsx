@@ -6,18 +6,18 @@ export function StockKPICards({ stock }: { stock: any }) {
   
   return (
     <div className="grid grid-cols-2 lg:grid-cols-6 gap-4">
-      <div className="col-span-2 lg:col-span-2 bg-slate-900 border border-slate-800 rounded-xl p-5 card-glow">
+      <div className="col-span-2 lg:col-span-2 bg-slate-900 border border-slate-800 rounded-xl p-5">
         <h3 className="text-slate-400 text-sm font-medium mb-3">Consensus Signal</h3>
         <div className="flex items-end justify-between">
           <SignalBadge signal={stock.signal || "BUY"} className="text-sm px-3 py-1" />
           <div className="text-right">
             <p className="text-2xl font-bold font-mono text-slate-100">{stock.confidence || 82}%</p>
-            <p className="text-xs text-slate-500">Confidence</p>
+            <p className="text-xs text-slate-400">Confidence</p>
           </div>
         </div>
       </div>
       
-      <div className="bg-slate-900 border border-slate-800 rounded-xl p-5 card-glow">
+      <div className="bg-slate-900 border border-slate-800 rounded-xl p-5">
         <h3 className="text-slate-400 text-sm font-medium mb-2 flex items-center gap-1.5">
           <Activity size={14} /> RSI (14)
         </h3>
@@ -27,7 +27,7 @@ export function StockKPICards({ stock }: { stock: any }) {
         </p>
       </div>
       
-      <div className="bg-slate-900 border border-slate-800 rounded-xl p-5 card-glow">
+      <div className="bg-slate-900 border border-slate-800 rounded-xl p-5">
         <h3 className="text-slate-400 text-sm font-medium mb-2 flex items-center gap-1.5">
           <TrendingUp size={14} /> MACD
         </h3>
@@ -37,7 +37,7 @@ export function StockKPICards({ stock }: { stock: any }) {
         </p>
       </div>
       
-      <div className="bg-slate-900 border border-slate-800 rounded-xl p-5 card-glow">
+      <div className="bg-slate-900 border border-slate-800 rounded-xl p-5">
         <h3 className="text-slate-400 text-sm font-medium mb-2 flex items-center gap-1.5">
           <Target size={14} /> Next-Day Tgt
         </h3>
@@ -47,7 +47,7 @@ export function StockKPICards({ stock }: { stock: any }) {
         </p>
       </div>
       
-      <div className="bg-slate-900 border border-slate-800 rounded-xl p-5 card-glow">
+      <div className="bg-slate-900 border border-slate-800 rounded-xl p-5">
         <h3 className="text-slate-400 text-sm font-medium mb-2 flex items-center gap-1.5">
           <Calendar size={14} /> Next-Week Tgt
         </h3>

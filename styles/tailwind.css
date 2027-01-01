@@ -39,10 +39,10 @@
   --border: #334155;
   
   --primary: #3b82f6;
-  --primary-foreground: #ffffff;
+  --primary-foreground: #020617;
   
   --positive: #22c55e;
-  --negative: #ef4444;
+  --negative: #f87171;
   --warning: #f59e0b;
   
   --lstm-color: #3b82f6;
@@ -60,7 +60,7 @@
   
   --signal-buy: #22c55e;
   --signal-hold: #f59e0b;
-  --signal-sell: #ef4444;
+  --signal-sell: #fb8a8a;
   
   --lstm-subtle: rgba(59, 130, 246, 0.1);
   --gru-subtle: rgba(168, 85, 247, 0.1);
@@ -69,19 +69,13 @@
 
 @layer utilities {
   .live-dot {
-    @apply h-2.5 w-2.5 rounded-full bg-positive animate-pulse;
+    @apply h-2.5 w-2.5 rounded-full bg-positive;
   }
   .ticker-tag {
     @apply font-mono font-semibold text-xs tracking-wider bg-slate-800 text-slate-300 px-2 py-1 rounded;
   }
-  .card-glow {
-    @apply relative after:absolute after:-inset-0.5 after:-z-10 after:rounded-xl after:bg-primary/20 after:blur-md after:opacity-0 hover:after:opacity-100 after:transition-opacity;
-  }
-  .card-glow-warning {
-    @apply relative after:absolute after:-inset-0.5 after:-z-10 after:rounded-xl after:bg-warning/20 after:blur-md after:opacity-0 hover:after:opacity-100 after:transition-opacity;
-  }
   .text-2xs {
-    font-size: 0.65rem;
+    font-size: 0.75rem;
     line-height: 1rem;
   }
   .scrollbar-thin::-webkit-scrollbar {

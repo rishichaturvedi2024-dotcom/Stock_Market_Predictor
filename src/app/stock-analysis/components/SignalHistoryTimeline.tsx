@@ -27,13 +27,13 @@ export function SignalHistoryTimeline({ ticker }: { ticker: string }) {
             
             <div className="flex flex-col gap-2">
               <div className="flex items-center justify-between">
-                <span className="text-xs text-slate-500 font-mono">{item.date}</span>
+                <span className="text-xs text-slate-400 font-mono">{item.date}</span>
                 <span className="font-mono font-bold text-slate-300">${item.price.toFixed(2)}</span>
               </div>
               
               <div className="flex items-center gap-2 mt-1">
                 <SignalBadge signal={item.signal} />
-                <span className="text-slate-500 text-xs">by</span>
+                <span className="text-slate-400 text-xs">by</span>
                 <ModelBadge model={item.model} />
               </div>
               

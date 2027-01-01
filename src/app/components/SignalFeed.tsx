@@ -10,7 +10,7 @@ interface SignalFeedProps {
 
 export default function SignalFeed({ signals }: SignalFeedProps) {
   return (
-    <div className="bg-card border border-border rounded-xl card-glow flex flex-col">
+    <div className="bg-card border border-border rounded-xl flex flex-col">
       <div className="flex items-center justify-between px-4 py-3 border-b border-border">
         <div className="flex items-center gap-2">
           <Zap size={14} className="text-warning" />

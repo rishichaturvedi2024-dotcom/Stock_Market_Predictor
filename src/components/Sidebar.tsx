@@ -1,6 +1,6 @@
 'use client';
 
-import { useState } from 'react';
+import { useState, useSyncExternalStore } from 'react';
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
 import { 
@@ -16,9 +16,18 @@ import {
 import { AppLogo } from './ui/AppLogo';
 import { cn } from '@/lib/utils';
 
+function onResize(callback: () => void) {
+  window.addEventListener('resize', callback);
+  return () => window.removeEventListener('resize', callback);
+}
+
 export function Sidebar() {
-  const [collapsed, setCollapsed] = useState(false);
   const pathname = usePathname();
+
+  // On a phone the open sidebar would cover the page, so it starts with the icons only.
+  const isPhone = useSyncExternalStore(onResize, () => window.innerWidth < 768, () => false);
+  const [userChoice, setUserChoice] = useState<boolean | null>(null);
+  const collapsed = userChoice ?? isPhone;
 
   const navLinks = [
     { name: 'Market Dashboard', href: '/', icon: LayoutDashboard },
@@ -35,13 +44,15 @@ export function Sidebar() {
   return (
     <aside 
       className={cn(
-        "relative z-50 flex flex-col h-full bg-slate-900 border-r border-slate-800 transition-all duration-300",
-        collapsed ? "w-16" : "w-64"
+        "relative z-50 flex flex-col h-full shrink-0 bg-slate-900 border-r border-slate-800 transition-[width] duration-200",
+        collapsed ? "w-16" : "w-64 max-md:fixed"
       )}
     >
       <button 
-        onClick={() => setCollapsed(!collapsed)}
-        className="absolute -right-3 top-6 bg-slate-800 border border-slate-700 rounded-full p-1 text-slate-400 hover:text-white z-10"
+        onClick={() => setUserChoice(!collapsed)}
+        aria-label={collapsed ? 'Open sidebar' : 'Collapse sidebar'}
+        aria-expanded={!collapsed}
+        className="absolute -right-3 top-5 bg-slate-800 border border-slate-700 rounded-full p-1.5 text-slate-400 hover:text-white z-10"
       >
         {collapsed ? <ChevronRight size={14} /> : <ChevronLeft size={14} />}
       </button>
@@ -53,7 +64,7 @@ export function Sidebar() {
           {!collapsed && (
             <div className="flex flex-col">
               <span className="font-bold text-sm tracking-tight text-slate-100">StockMind</span>
-              <span className="text-[10px] text-slate-400 uppercase tracking-widest">AI Trading</span>
+              <span className="text-xs text-slate-400">AI Trading</span>
             </div>
           )}
         </div>
@@ -76,11 +87,14 @@ export function Sidebar() {
             <Link 
               key={link.name} 
               href={link.href}
+              aria-label={link.name}
+              aria-current={isActive ? 'page' : undefined}
+              title={collapsed ? link.name : undefined}
               className={cn(
                 "flex items-center gap-3 px-3 py-2.5 rounded-lg transition-colors overflow-hidden whitespace-nowrap",
                 isActive 
-                  ? "bg-primary/10 text-primary border-l-2 border-primary" 
-                  : "text-slate-400 hover:bg-slate-800 hover:text-slate-200 border-l-2 border-transparent"
+                  ? "bg-primary/15 text-slate-100" 
+                  : "text-slate-400 hover:bg-slate-800 hover:text-slate-200"
               )}
             >
               <link.icon className="shrink-0 w-5 h-5" />
@@ -91,7 +105,7 @@ export function Sidebar() {
 
         {!collapsed && (
           <div className="mt-6 px-3">
-            <h3 className="text-[10px] font-bold text-slate-500 uppercase tracking-wider mb-3">System Status</h3>
+            <h3 className="text-xs font-bold text-slate-400 mb-3">System Status</h3>
             
             <div className="bg-slate-900 border border-slate-800 rounded-lg p-3 space-y-3">
               <div className="flex justify-between items-center text-xs">
@@ -106,15 +120,15 @@ export function Sidebar() {
               <div className="space-y-2">
                 <div className="flex justify-between items-center text-xs">
                   <span className="text-slate-400">LSTM</span>
-                  <span className="text-positive text-[10px] bg-positive/10 px-1.5 py-0.5 rounded">DEMO</span>
+                  <span className="text-positive text-xs bg-positive/10 px-1.5 py-0.5 rounded">DEMO</span>
                 </div>
                 <div className="flex justify-between items-center text-xs">
                   <span className="text-slate-400">GRU</span>
-                  <span className="text-positive text-[10px] bg-positive/10 px-1.5 py-0.5 rounded">DEMO</span>
+                  <span className="text-positive text-xs bg-positive/10 px-1.5 py-0.5 rounded">DEMO</span>
                 </div>
                 <div className="flex justify-between items-center text-xs">
                   <span className="text-slate-400">Trans.</span>
-                  <span className="text-warning text-[10px] bg-warning/10 px-1.5 py-0.5 rounded animate-pulse">RETRAIN</span>
+                  <span className="text-warning text-xs bg-warning/10 px-1.5 py-0.5 rounded">RETRAIN</span>
                 </div>
               </div>
             </div>
@@ -128,6 +142,7 @@ export function Sidebar() {
           <Link 
             key={link.name} 
             href={link.href}
+            aria-label={link.name}
             className={cn(
               "flex items-center justify-between px-3 py-2 rounded-lg text-slate-400 hover:bg-slate-800 hover:text-slate-200 transition-colors overflow-hidden whitespace-nowrap",
               collapsed ? "justify-center" : ""
@@ -139,7 +154,7 @@ export function Sidebar() {
               {!collapsed && <span className="text-sm font-medium">{link.name}</span>}
             </div>
             {!collapsed && link.badge && (
-              <span className="bg-primary text-primary-foreground text-[10px] font-bold px-1.5 py-0.5 rounded-full">
+              <span className="bg-primary text-primary-foreground text-xs font-bold px-1.5 py-0.5 rounded-full">
                 {link.badge}
               </span>
             )}
@@ -149,7 +164,7 @@ export function Sidebar() {
 
       {/* User Avatar */}
       <div className="p-4 border-t border-slate-800 flex items-center gap-3 overflow-hidden whitespace-nowrap bg-slate-900/50">
-        <div className="w-8 h-8 rounded-full bg-gradient-to-br from-indigo-500 to-purple-500 flex items-center justify-center text-white font-bold text-xs shrink-0">
+        <div className="w-8 h-8 rounded-full bg-slate-700 flex items-center justify-center text-white font-bold text-xs shrink-0">
           AK
         </div>
         {!collapsed && (

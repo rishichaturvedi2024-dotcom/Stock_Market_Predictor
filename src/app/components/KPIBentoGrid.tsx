@@ -27,16 +27,16 @@ export default function KPIBentoGrid({ kpiData }: KPIBentoGridProps) {
           <div
             key={kpi?.id}
             className={`
-              relative rounded-xl p-5 border transition-all duration-200 hover:scale-[1.01]
+              relative rounded-xl p-5 border
               ${isHero ? 'col-span-2 row-span-1' : ''}
               ${isWarning
-                ? 'bg-card card-glow-warning border-warning/20' :'bg-card card-glow border-border'
+                ? 'bg-card border-warning/20' : 'bg-card border-border'
               }
             `}
           >
             {/* Header */}
             <div className="flex items-start justify-between mb-3">
-              <p className="text-xs font-medium text-muted-foreground uppercase tracking-wider leading-tight">
+              <p className="text-xs font-medium text-muted-foreground leading-tight">
                 {kpi?.label}
               </p>
               <div className={`w-8 h-8 rounded-lg flex items-center justify-center flex-shrink-0 ${kpi?.iconBg}`}>
@@ -49,7 +49,7 @@ export default function KPIBentoGrid({ kpiData }: KPIBentoGridProps) {
             </div>
             {/* Hero extra: signal distribution */}
             {isHero && kpi?.extra && (
-              <div className="flex items-center gap-3 mb-2">
+              <div className="flex flex-wrap items-center gap-x-3 mb-2">
                 <span className="text-xs font-mono text-signal-buy">▲ {kpi?.extra?.buy} Buy</span>
                 <span className="text-xs font-mono text-signal-hold">― {kpi?.extra?.hold} Hold</span>
                 <span className="text-xs font-mono text-signal-sell">▼ {kpi?.extra?.sell} Sell</span>
@@ -61,7 +61,7 @@ export default function KPIBentoGrid({ kpiData }: KPIBentoGridProps) {
             </p>
             {/* Warning pulse */}
             {isWarning && (
-              <div className="absolute top-3 right-3 w-2 h-2 rounded-full bg-warning animate-pulse" />
+              <div className="absolute top-3 right-3 w-2 h-2 rounded-full bg-warning" />
             )}
           </div>
         );
